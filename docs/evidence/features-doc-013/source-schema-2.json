@@ -1,0 +1,292 @@
+{
+  "chromium": "156.0.8078.4",
+  "schema": 2,
+  "root": "http://127.0.0.1:38113/opencv_features_ada/",
+  "results": [
+    {
+      "name": "desktop/light, JS on API to ads exact line",
+      "pass": true,
+      "detail": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.ads.html#L100"
+    },
+    {
+      "name": "desktop/light, JS on ads highlighted",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS on ads Back",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS on ads Forward",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS on ads reload",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS on ads shared entry",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS on ads direct entry has a visible source-to-API link",
+      "pass": false,
+      "detail": {
+        "shared": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.ads.html#L100",
+        "visibleNonLineLinks": []
+      }
+    },
+    {
+      "name": "desktop/light, JS on API to adb exact line",
+      "pass": true,
+      "detail": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.adb.html#L39"
+    },
+    {
+      "name": "desktop/light, JS on adb highlighted",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS on adb Back",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS on adb Forward",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS on adb reload",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS on adb shared entry",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS on adb direct entry has a visible source-to-API link",
+      "pass": false,
+      "detail": {
+        "shared": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.adb.html#L39",
+        "visibleNonLineLinks": []
+      }
+    },
+    {
+      "name": "desktop/light, JS on no console or network errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "desktop/light, JS off API to ads exact line",
+      "pass": true,
+      "detail": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.ads.html#L100"
+    },
+    {
+      "name": "desktop/light, JS off ads highlighted",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS off ads Back",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS off ads Forward",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS off ads reload",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS off ads shared entry",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS off ads direct entry has a visible source-to-API link",
+      "pass": false,
+      "detail": {
+        "shared": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.ads.html#L100",
+        "visibleNonLineLinks": []
+      }
+    },
+    {
+      "name": "desktop/light, JS off API to adb exact line",
+      "pass": true,
+      "detail": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.adb.html#L39"
+    },
+    {
+      "name": "desktop/light, JS off adb highlighted",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS off adb Back",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS off adb Forward",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS off adb reload",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS off adb shared entry",
+      "pass": true
+    },
+    {
+      "name": "desktop/light, JS off adb direct entry has a visible source-to-API link",
+      "pass": false,
+      "detail": {
+        "shared": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.adb.html#L39",
+        "visibleNonLineLinks": []
+      }
+    },
+    {
+      "name": "desktop/light, JS off no console or network errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "mobile/dark, JS on API to ads exact line",
+      "pass": true,
+      "detail": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.ads.html#L100"
+    },
+    {
+      "name": "mobile/dark, JS on ads highlighted",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS on ads Back",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS on ads Forward",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS on ads reload",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS on ads shared entry",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS on ads direct entry has a visible source-to-API link",
+      "pass": false,
+      "detail": {
+        "shared": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.ads.html#L100",
+        "visibleNonLineLinks": []
+      }
+    },
+    {
+      "name": "mobile/dark, JS on API to adb exact line",
+      "pass": true,
+      "detail": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.adb.html#L39"
+    },
+    {
+      "name": "mobile/dark, JS on adb highlighted",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS on adb Back",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS on adb Forward",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS on adb reload",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS on adb shared entry",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS on adb direct entry has a visible source-to-API link",
+      "pass": false,
+      "detail": {
+        "shared": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.adb.html#L39",
+        "visibleNonLineLinks": []
+      }
+    },
+    {
+      "name": "mobile/dark, JS on no console or network errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "mobile/dark, JS off API to ads exact line",
+      "pass": true,
+      "detail": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.ads.html#L100"
+    },
+    {
+      "name": "mobile/dark, JS off ads highlighted",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS off ads Back",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS off ads Forward",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS off ads reload",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS off ads shared entry",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS off ads direct entry has a visible source-to-API link",
+      "pass": false,
+      "detail": {
+        "shared": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.ads.html#L100",
+        "visibleNonLineLinks": []
+      }
+    },
+    {
+      "name": "mobile/dark, JS off API to adb exact line",
+      "pass": true,
+      "detail": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.adb.html#L39"
+    },
+    {
+      "name": "mobile/dark, JS off adb highlighted",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS off adb Back",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS off adb Forward",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS off adb reload",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS off adb shared entry",
+      "pass": true
+    },
+    {
+      "name": "mobile/dark, JS off adb direct entry has a visible source-to-API link",
+      "pass": false,
+      "detail": {
+        "shared": "http://127.0.0.1:38113/opencv_features_ada/api/source/obj/docs/enhancer-sources/opencv-features.adb.html#L39",
+        "visibleNonLineLinks": []
+      }
+    },
+    {
+      "name": "mobile/dark, JS off no console or network errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "failed": 8
+}

@@ -1,0 +1,565 @@
+{
+  "schema_1": {
+    "schema": 1,
+    "publications": [
+      {
+        "source": "src/opencv-features.ads",
+        "sha256": "0093e62e69815a369478f74d9a39d92ec811bb6cac7df1adf1af940e1301dd01",
+        "lines": 142,
+        "keyword_spans": 50,
+        "visible_API_return_destination": null
+      },
+      {
+        "source": "src/opencv-features-correspondences.ads",
+        "sha256": "5d033b894e254f46bb3913a63a69d7d4eaa3098cda16e9a31ff1fb2d51f20aac",
+        "lines": 77,
+        "keyword_spans": 16,
+        "visible_API_return_destination": null
+      },
+      {
+        "source": "src/opencv-features-matching.ads",
+        "sha256": "5b75e3b3ea94a60cc8b0fa2905a41b628ab2c476f8e0893bf3831e4fa965aca9",
+        "lines": 198,
+        "keyword_spans": 43,
+        "visible_API_return_destination": null
+      },
+      {
+        "source": "src/opencv-features-orb.ads",
+        "sha256": "bb3466d7eef4fa3023c2c8bb308bca346c90e5ebda1558ea5cecbff2cc03d8e9",
+        "lines": 147,
+        "keyword_spans": 49,
+        "visible_API_return_destination": null
+      }
+    ],
+    "packages": {
+      "OpenCV.Features": [
+        {
+          "identity": "OpenCV.Features",
+          "specification_line": 15
+        },
+        {
+          "identity": "OpenCV.Features.Keypoint|type|type Keypoint is record Position : OpenCV.Float32_Point; Size : OpenCV.Float32_Value; Angle_Degrees : OpenCV.Float32_Value; Response : OpenCV.Float32_Value; Octave : OpenCV.Int32_Value; Class_Id : OpenCV.Int32_Value; end record",
+          "specification_line": 36
+        },
+        {
+          "identity": "OpenCV.Features.Keypoint_Array|type|type Keypoint_Array is array (Positive range <>) of Keypoint",
+          "specification_line": 47
+        },
+        {
+          "identity": "OpenCV.Features.Binary_Descriptor_Norm|type|type Binary_Descriptor_Norm is (Hamming, Hamming_2)",
+          "specification_line": 57
+        },
+        {
+          "identity": "OpenCV.Features.Feature_Set|type|type Feature_Set is limited private",
+          "specification_line": 68
+        },
+        {
+          "identity": "OpenCV.Features.Count|function|function Count (Features : Feature_Set) return Natural",
+          "specification_line": 75
+        },
+        {
+          "identity": "OpenCV.Features.Is_Empty|function|function Is_Empty (Features : Feature_Set) return Boolean",
+          "specification_line": 81
+        },
+        {
+          "identity": "OpenCV.Features.Point|function|function Point (Features : Feature_Set; Index : Positive) return Keypoint",
+          "specification_line": 88
+        },
+        {
+          "identity": "OpenCV.Features.Keypoints|function|function Keypoints (Features : Feature_Set) return Keypoint_Array",
+          "specification_line": 93
+        },
+        {
+          "identity": "OpenCV.Features.Required_Norm|function|function Required_Norm (Features : Feature_Set) return Binary_Descriptor_Norm",
+          "specification_line": 100
+        },
+        {
+          "identity": "OpenCV.Features.Descriptor_Row|function|function Descriptor_Row (Features : Feature_Set; Index : Positive) return Natural",
+          "specification_line": 109
+        },
+        {
+          "identity": "OpenCV.Features.Descriptor_Copy|function|function Descriptor_Copy (Features : Feature_Set) return OpenCV.Core.Mat",
+          "specification_line": 121
+        },
+        {
+          "identity": "OpenCV.Features.Native_Version|function|function Native_Version return String",
+          "specification_line": 126
+        },
+        {
+          "identity": "OpenCV.Features.Native_Backend|function|function Native_Backend return String",
+          "specification_line": 131
+        }
+      ],
+      "OpenCV.Features.Correspondences": [
+        {
+          "identity": "OpenCV.Features.Correspondences",
+          "specification_line": 16
+        },
+        {
+          "identity": "OpenCV.Features.Correspondences.Point_Correspondence|type|type Point_Correspondence is record Query_Index : Positive; Train_Index : Positive; Query_Point : OpenCV.Float32_Point; Train_Point : OpenCV.Float32_Point; Distance : Matching.Binary_Descriptor_Distance; end record",
+          "specification_line": 31
+        },
+        {
+          "identity": "OpenCV.Features.Correspondences.Point_Correspondence_Array|type|type Point_Correspondence_Array is array (Positive range <>) of Point_Correspondence",
+          "specification_line": 41
+        },
+        {
+          "identity": "OpenCV.Features.Correspondences.From_Matches|function|function From_Matches (Query : Feature_Set; Train : Feature_Set; Matches : Matching.Descriptor_Match_Array) return Point_Correspondence_Array",
+          "specification_line": 72
+        }
+      ],
+      "OpenCV.Features.Matching": [
+        {
+          "identity": "OpenCV.Features.Matching",
+          "specification_line": 18
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Matching_Mode|type|type Matching_Mode is (Nearest, Mutual_Nearest)",
+          "specification_line": 29
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Binary_Descriptor_Distance|type|type Binary_Descriptor_Distance is range 0 .. 256",
+          "specification_line": 34
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Descriptor_Match|type|type Descriptor_Match is record Query_Index : Positive; Train_Index : Positive; Distance : Binary_Descriptor_Distance; end record",
+          "specification_line": 43
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Descriptor_Match_Array|type|type Descriptor_Match_Array is array (Positive range <>) of Descriptor_Match",
+          "specification_line": 51
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Brute_Force_Match|function|function Brute_Force_Match (Query : Feature_Set; Train : Feature_Set; Mode : Matching_Mode := Nearest) return Descriptor_Match_Array",
+          "specification_line": 77
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Binary_Neighbor|type|type Binary_Neighbor is record Train_Index : Positive; Distance : Binary_Descriptor_Distance; end record",
+          "specification_line": 85
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Brute_Force_Radius_Match|function|function Brute_Force_Radius_Match (Query : Feature_Set; Train : Feature_Set; Maximum_Distance : Binary_Descriptor_Distance) return Descriptor_Match_Array",
+          "specification_line": 122
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Two_Nearest_Match|type|type Two_Nearest_Match is record Query_Index : Positive; Nearest : Binary_Neighbor; Second_Nearest : Binary_Neighbor; end record",
+          "specification_line": 132
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Two_Nearest_Match_Array|type|type Two_Nearest_Match_Array is array (Positive range <>) of Two_Nearest_Match",
+          "specification_line": 140
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Brute_Force_KNN_2|function|function Brute_Force_KNN_2 (Query : Feature_Set; Train : Feature_Set) return Two_Nearest_Match_Array",
+          "specification_line": 161
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Passes_Ratio_Test|function|function Passes_Ratio_Test (Candidate : Two_Nearest_Match; Maximum_Ratio : OpenCV.Float64_Value) return Boolean",
+          "specification_line": 179
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Filter_By_Ratio|function|function Filter_By_Ratio (Candidates : Two_Nearest_Match_Array; Maximum_Ratio : OpenCV.Float64_Value) return Descriptor_Match_Array",
+          "specification_line": 195
+        }
+      ],
+      "OpenCV.Features.ORB": [
+        {
+          "identity": "OpenCV.Features.ORB",
+          "specification_line": 15
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Tuple_Size|type|type Tuple_Size is (Two_Samples, Three_Samples, Four_Samples)",
+          "specification_line": 22
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Score_Kind|type|type Score_Kind is (Harris_Score, FAST_Score)",
+          "specification_line": 29
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Configuration|type|type Configuration is record Maximum_Features : Positive := 500; Tuple : Tuple_Size := Two_Samples; Score : Score_Kind := Harris_Score; FAST_Threshold : Natural := 20; end record",
+          "specification_line": 42
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Detector|type|type Detector is tagged limited private",
+          "specification_line": 58
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Create|function|function Create (Parameters : Configuration := (others => <>)) return Detector",
+          "specification_line": 66
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Close|procedure|procedure Close (Self : in out Detector)",
+          "specification_line": 75
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Is_Ready|function|function Is_Ready (Self : Detector) return Boolean",
+          "specification_line": 81
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Parameters|function|function Parameters (Self : Detector) return Configuration",
+          "specification_line": 87
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Detect_And_Compute|function|function Detect_And_Compute (Self : Detector; Image : OpenCV.Core.Mat) return Feature_Set",
+          "specification_line": 109
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Detect_And_Compute|function|function Detect_And_Compute (Self : Detector; Image, Mask : OpenCV.Core.Mat) return Feature_Set",
+          "specification_line": 135
+        }
+      ]
+    }
+  },
+  "schema_2": {
+    "schema": 2,
+    "publications": [
+      {
+        "source": "src/opencv-features.ads",
+        "sha256": "0093e62e69815a369478f74d9a39d92ec811bb6cac7df1adf1af940e1301dd01",
+        "lines": 142,
+        "keyword_spans": 50,
+        "visible_API_return_destination": null
+      },
+      {
+        "source": "src/opencv-features-correspondences.ads",
+        "sha256": "5d033b894e254f46bb3913a63a69d7d4eaa3098cda16e9a31ff1fb2d51f20aac",
+        "lines": 77,
+        "keyword_spans": 16,
+        "visible_API_return_destination": null
+      },
+      {
+        "source": "src/opencv-features-matching.ads",
+        "sha256": "5b75e3b3ea94a60cc8b0fa2905a41b628ab2c476f8e0893bf3831e4fa965aca9",
+        "lines": 198,
+        "keyword_spans": 43,
+        "visible_API_return_destination": null
+      },
+      {
+        "source": "src/opencv-features-orb.ads",
+        "sha256": "bb3466d7eef4fa3023c2c8bb308bca346c90e5ebda1558ea5cecbff2cc03d8e9",
+        "lines": 147,
+        "keyword_spans": 49,
+        "visible_API_return_destination": null
+      },
+      {
+        "source": "src/opencv-features.adb",
+        "sha256": "99874c7484a4779308263e60251de12dbe9d93c89642b87b810fa0bc7fd2b97e",
+        "lines": 51,
+        "keyword_spans": 64,
+        "visible_API_return_destination": null
+      },
+      {
+        "source": "src/opencv-features-correspondences.adb",
+        "sha256": "c8b93935ad280b6c16fd7b6edac6dae0f7e5a3f597e225390814228f53ea3d45",
+        "lines": 41,
+        "keyword_spans": 42,
+        "visible_API_return_destination": null
+      },
+      {
+        "source": "src/opencv-features-matching.adb",
+        "sha256": "e6ca4dd8e79a3d62fe38ff7a5beb5cd39f610846644cb347b301d5fbf388cd75",
+        "lines": 277,
+        "keyword_spans": 380,
+        "visible_API_return_destination": null
+      },
+      {
+        "source": "src/opencv-features-orb.adb",
+        "sha256": "a96a718d1d6b057c572b014710e64ac208d4c7b57ecf0a012c1b683600d73e35",
+        "lines": 176,
+        "keyword_spans": 202,
+        "visible_API_return_destination": null
+      }
+    ],
+    "packages": {
+      "OpenCV.Features": [
+        {
+          "identity": "OpenCV.Features",
+          "specification_line": 15,
+          "published_probe_body_line": 4,
+          "omission": null
+        },
+        {
+          "identity": "OpenCV.Features.Keypoint|type|type Keypoint is record Position : OpenCV.Float32_Point; Size : OpenCV.Float32_Value; Angle_Degrees : OpenCV.Float32_Value; Response : OpenCV.Float32_Value; Octave : OpenCV.Int32_Value; Class_Id : OpenCV.Int32_Value; end record",
+          "specification_line": 36
+        },
+        {
+          "identity": "OpenCV.Features.Keypoint_Array|type|type Keypoint_Array is array (Positive range <>) of Keypoint",
+          "specification_line": 47
+        },
+        {
+          "identity": "OpenCV.Features.Binary_Descriptor_Norm|type|type Binary_Descriptor_Norm is (Hamming, Hamming_2)",
+          "specification_line": 57
+        },
+        {
+          "identity": "OpenCV.Features.Feature_Set|type|type Feature_Set is limited private",
+          "specification_line": 68
+        },
+        {
+          "identity": "OpenCV.Features.Count|function|function Count (Features : Feature_Set) return Natural",
+          "specification_line": 75,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 7,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "75V13*Count{natural} 75>20 25|7b13 16s18 24s18 32s44"
+        },
+        {
+          "identity": "OpenCV.Features.Is_Empty|function|function Is_Empty (Features : Feature_Set) return Boolean",
+          "specification_line": 81,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 10,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "81V13*Is_Empty{boolean} 81>23 25|10b13"
+        },
+        {
+          "identity": "OpenCV.Features.Point|function|function Point (Features : Feature_Set; Index : Positive) return Keypoint",
+          "specification_line": 88,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 22,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "88V13*Point{36R9} 88>20 88>44 25|22b13 28l8 28t13"
+        },
+        {
+          "identity": "OpenCV.Features.Keypoints|function|function Keypoints (Features : Feature_Set) return Keypoint_Array",
+          "specification_line": 93,
+          "published_probe_body_line": 30,
+          "omission": null,
+          "compiler_body_line": 30,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "93V13*Keypoints{47A9} 93>24 25|30b13 37l8 37t17"
+        },
+        {
+          "identity": "OpenCV.Features.Required_Norm|function|function Required_Norm (Features : Feature_Set) return Binary_Descriptor_Norm",
+          "specification_line": 100,
+          "published_probe_body_line": 39,
+          "omission": null,
+          "compiler_body_line": 39,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "100V13*Required_Norm{57E9} 101>7 25|39b13"
+        },
+        {
+          "identity": "OpenCV.Features.Descriptor_Row|function|function Descriptor_Row (Features : Feature_Set; Index : Positive) return Natural",
+          "specification_line": 109,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 13,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "109V13*Descriptor_Row{natural} 110>7 110>31 25|13b13 20l8 20t22"
+        },
+        {
+          "identity": "OpenCV.Features.Descriptor_Copy|function|function Descriptor_Copy (Features : Feature_Set) return OpenCV.Core.Mat",
+          "specification_line": 121,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 43,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "121V13*Descriptor_Copy{22|456R9} 121>30 25|43b13"
+        },
+        {
+          "identity": "OpenCV.Features.Native_Version|function|function Native_Version return String",
+          "specification_line": 126,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 46,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "126V13*Native_Version{string} 25|46b13"
+        },
+        {
+          "identity": "OpenCV.Features.Native_Backend|function|function Native_Backend return String",
+          "specification_line": 131,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 49,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "131V13*Native_Backend{string} 25|49b13"
+        }
+      ],
+      "OpenCV.Features.Correspondences": [
+        {
+          "identity": "OpenCV.Features.Correspondences",
+          "specification_line": 16,
+          "published_probe_body_line": 1,
+          "omission": null
+        },
+        {
+          "identity": "OpenCV.Features.Correspondences.Point_Correspondence|type|type Point_Correspondence is record Query_Index : Positive; Train_Index : Positive; Query_Point : OpenCV.Float32_Point; Train_Point : OpenCV.Float32_Point; Distance : Matching.Binary_Descriptor_Distance; end record",
+          "specification_line": 31
+        },
+        {
+          "identity": "OpenCV.Features.Correspondences.Point_Correspondence_Array|type|type Point_Correspondence_Array is array (Positive range <>) of Point_Correspondence",
+          "specification_line": 41
+        },
+        {
+          "identity": "OpenCV.Features.Correspondences.From_Matches|function|function From_Matches (Query : Feature_Set; Train : Feature_Set; Matches : Matching.Descriptor_Match_Array) return Point_Correspondence_Array",
+          "specification_line": 72,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 2,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "72V13*From_Matches{41A9} 73>7 74>7 75>7 20|2b13 40l8 40t20"
+        }
+      ],
+      "OpenCV.Features.Matching": [
+        {
+          "identity": "OpenCV.Features.Matching",
+          "specification_line": 18,
+          "published_probe_body_line": 7,
+          "omission": null
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Matching_Mode|type|type Matching_Mode is (Nearest, Mutual_Nearest)",
+          "specification_line": 29
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Binary_Descriptor_Distance|type|type Binary_Descriptor_Distance is range 0 .. 256",
+          "specification_line": 34
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Descriptor_Match|type|type Descriptor_Match is record Query_Index : Positive; Train_Index : Positive; Distance : Binary_Descriptor_Distance; end record",
+          "specification_line": 43
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Descriptor_Match_Array|type|type Descriptor_Match_Array is array (Positive range <>) of Descriptor_Match",
+          "specification_line": 51
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Brute_Force_Match|function|function Brute_Force_Match (Query : Feature_Set; Train : Feature_Set; Mode : Matching_Mode := Nearest) return Descriptor_Match_Array",
+          "specification_line": 77,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 35,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "77V13*Brute_Force_Match{51A9} 78>7 78>28 79>7 24|35b13 98l8 98t25"
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Binary_Neighbor|type|type Binary_Neighbor is record Train_Index : Positive; Distance : Binary_Descriptor_Distance; end record",
+          "specification_line": 85
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Brute_Force_Radius_Match|function|function Brute_Force_Radius_Match (Query : Feature_Set; Train : Feature_Set; Maximum_Distance : Binary_Descriptor_Distance) return Descriptor_Match_Array",
+          "specification_line": 122,
+          "published_probe_body_line": 164,
+          "omission": null,
+          "compiler_body_line": 164,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "122V13*Brute_Force_Radius_Match{51A9} 123>7 123>28 124>7 24|164b13 230l8"
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Two_Nearest_Match|type|type Two_Nearest_Match is record Query_Index : Positive; Nearest : Binary_Neighbor; Second_Nearest : Binary_Neighbor; end record",
+          "specification_line": 132
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Two_Nearest_Match_Array|type|type Two_Nearest_Match_Array is array (Positive range <>) of Two_Nearest_Match",
+          "specification_line": 140
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Brute_Force_KNN_2|function|function Brute_Force_KNN_2 (Query : Feature_Set; Train : Feature_Set) return Two_Nearest_Match_Array",
+          "specification_line": 161,
+          "published_probe_body_line": 99,
+          "omission": null,
+          "compiler_body_line": 99,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "161V13*Brute_Force_KNN_2{140A9} 162>7 162>28 24|99b13 162l8 162t25"
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Passes_Ratio_Test|function|function Passes_Ratio_Test (Candidate : Two_Nearest_Match; Maximum_Ratio : OpenCV.Float64_Value) return Boolean",
+          "specification_line": 179,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 241,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "179V13*Passes_Ratio_Test{boolean} 180>7 180>38 24|241b13 249l8 249t25 259s13"
+        },
+        {
+          "identity": "OpenCV.Features.Matching.Filter_By_Ratio|function|function Filter_By_Ratio (Candidates : Two_Nearest_Match_Array; Maximum_Ratio : OpenCV.Float64_Value) return Descriptor_Match_Array",
+          "specification_line": 195,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 251,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "195V13*Filter_By_Ratio{51A9} 196>7 197>7 24|251b13 276l8 276t23"
+        }
+      ],
+      "OpenCV.Features.ORB": [
+        {
+          "identity": "OpenCV.Features.ORB",
+          "specification_line": 15,
+          "published_probe_body_line": 6,
+          "omission": null
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Tuple_Size|type|type Tuple_Size is (Two_Samples, Three_Samples, Four_Samples)",
+          "specification_line": 22
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Score_Kind|type|type Score_Kind is (Harris_Score, FAST_Score)",
+          "specification_line": 29
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Configuration|type|type Configuration is record Maximum_Features : Positive := 500; Tuple : Tuple_Size := Two_Samples; Score : Score_Kind := Harris_Score; FAST_Threshold : Natural := 20; end record",
+          "specification_line": 42
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Detector|type|type Detector is tagged limited private",
+          "specification_line": 58
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Create|function|function Create (Parameters : Configuration := (others => <>)) return Detector",
+          "specification_line": 66,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 31,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "66V13*Create{58R9} 66>21 24|31b13 50l8 50t14"
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Close|procedure|procedure Close (Self : in out Detector)",
+          "specification_line": 75,
+          "published_probe_body_line": 52,
+          "omission": null,
+          "compiler_body_line": 52,
+          "compiler_body_column": 14,
+          "ali_cross_reference": "75U14*Close 75=21 24|52b14 56l8 56t13 60s7"
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Is_Ready|function|function Is_Ready (Self : Detector) return Boolean",
+          "specification_line": 81,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 63,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "81V13*Is_Ready{boolean} 81>23 24|63b13 68s14 110s14"
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Parameters|function|function Parameters (Self : Detector) return Configuration",
+          "specification_line": 87,
+          "published_probe_body_line": 66,
+          "omission": null,
+          "compiler_body_line": 66,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "87V13*Parameters{42R9} 87>25 24|66b13 72l8 72t18"
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Detect_And_Compute|function|function Detect_And_Compute (Self : Detector; Image : OpenCV.Core.Mat) return Feature_Set",
+          "specification_line": 109,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 163,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "109V13*Detect_And_Compute{20|68R9} 110>7 110>24 24|163b13 169l8 169t26"
+        },
+        {
+          "identity": "OpenCV.Features.ORB.Detect_And_Compute|function|function Detect_And_Compute (Self : Detector; Image, Mask : OpenCV.Core.Mat) return Feature_Set",
+          "specification_line": 135,
+          "published_probe_body_line": null,
+          "omission": "unsupported-or-unresolved-profile",
+          "compiler_body_line": 171,
+          "compiler_body_column": 13,
+          "ali_cross_reference": "135V13*Detect_And_Compute{20|68R9} 136>7 136>24 136>31 24|171b13 175l8 175t26"
+        }
+      ]
+    }
+  }
+}

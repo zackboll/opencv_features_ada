@@ -12,6 +12,8 @@ packages = ["OpenCV.Features", "OpenCV.Features.Correspondences", "OpenCV.Featur
 comment_style = "leading"
 [navigation]
 mode = "packages"
+# Keep the legacy navigation filter. Full search and source_view are blocked
+# by v0.1.9 regressions; see docs/evidence/features-doc-013/README.md.
 [presentation]
 theme = true
 syntax_highlighting = true
