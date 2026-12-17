@@ -68,6 +68,8 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(config["security"]["external_hosts"], [])
         self.assertNotIn("external_types", config)
         self.assertNotIn("external_dependencies", config)
+        self.assertNotIn("source_view", config)
+        self.assertNotIn("search", config)
         self.assertEqual(config["guides"], {"mode": "markdown", "manifest": "docs/site-map.json"})
         self.assertEqual(config["sources"]["directories"], [enhance_docs.STAGE])
         self.assertEqual(config["gnatdoc"]["version"], "26.0.0")
@@ -217,6 +219,55 @@ class EnhancedSiteMutationTests(unittest.TestCase):
         self.assertNotEqual(outcome.returncode, 0)
 
     def test_unmodified_copy_verifies(self):
+        self.assertEqual(self.verify()["mode"], "verified")
+
+    def test_search_covers_exact_native_public_destinations(self):
+        r"""Check the opt-in in a disposable tree; it is not the published profile."""
+        self.enable_search_probe()
+        anchors = json.loads((ROOT / "docs/gnatdoc-native-anchors.json").read_text())
+        expected = {data["page"]: ("package", name)
+                    for name, data in anchors["packages"].items()}
+        for key, data in anchors["declarations"].items():
+            name, kind, _ = key.split("|", 2)
+            expected[f"{data['page']}#{data['anchor']}"] = (
+                "operation" if kind in {"function", "procedure"} else "symbol", name)
+        for guide in json.loads((ROOT / "docs/site-map.json").read_text())["guides"]:
+            expected[f"../{guide['path']}"] = "guide", guide["label"]
+        index = json.loads((self.copy / "api/gnatdoc-search-index.json").read_text())
+        self.assertEqual(index["schema_version"], 1)
+        records = index["records"]
+        self.assertEqual(len(records), 49)
+        self.assertEqual(len(records), len({r["href"] for r in records}))
+        self.assertEqual({r["href"]: (r["kind"], r["name"]) for r in records}, expected)
+        overloads = [r for r in records if r["name"] == "OpenCV.Features.ORB.Detect_And_Compute"]
+        self.assertEqual({r["label"].rsplit(" ", 1)[1] for r in overloads}, {"1/2)", "2/2)"})
+        for r in overloads:
+            self.assertEqual("Image, Mask" in r["text"], r["label"].endswith("2/2)"))
+
+    def test_search_index_mutations_are_rejected(self):
+        self.enable_search_probe()
+        path = self.copy / "api/gnatdoc-search-index.json"
+        original = path.read_bytes()
+        for mutation in ("remove", "duplicate", "swap"):
+            with self.subTest(mutation=mutation):
+                index = json.loads(original)
+                records = index["records"]
+                if mutation == "remove":
+                    records.pop()
+                elif mutation == "duplicate":
+                    records[-1] = records[0]
+                else:
+                    records[0]["href"], records[1]["href"] = records[1]["href"], records[0]["href"]
+                path.write_text(json.dumps(index))
+                self.assert_rejected()
+
+    def enable_search_probe(self):
+        config = self.root / enhance_docs.CONFIG
+        with config.open("a") as stream:
+            stream.write('\n[search]\nschema_version = 1\nmode = "documentation"\n')
+        shutil.rmtree(self.copy)
+        shutil.copytree(ROOT / "_site", self.copy)
+        support.enhancer(self.tool, "enhance", self.root, enhance_docs.CONFIG, self.copy)
         self.assertEqual(self.verify()["mode"], "verified")
 
     def test_driver_rejects_nonidempotent_and_nondeterministic_output(self):

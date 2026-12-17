@@ -25,7 +25,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PINNED_REVISION = "0120bee2f2455e4c832d1d5ddae0a4cb03cb9477"
+PINNED_REVISION = "39198ef71aa15b1b237c26742cd2bcf98d1ba008"
 PROVENANCE = "gnatdoc-enhancer-provenance.json"
 
 
@@ -159,7 +159,7 @@ def verify_wheel(path: Path) -> dict:
 
 
 def verify_release_provenance(record: dict) -> None:
-    """Check the v0.1.5 release-provenance schema against the Features-owned approval.
+    """Check the release-provenance schema against the Features-owned approval.
 
     The record does not carry the annotated tag; verify_tag() establishes that
     independently. Every wheel member's digest and size must match the approval.

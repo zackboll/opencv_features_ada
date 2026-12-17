@@ -1,0 +1,48 @@
+{
+  "bodies": {
+    "obj/docs/enhancer-sources/opencv-features-correspondences.adb": {
+      "package": "OpenCV.Features.Correspondences",
+      "sha256": "c8b93935ad280b6c16fd7b6edac6dae0f7e5a3f597e225390814228f53ea3d45"
+    },
+    "obj/docs/enhancer-sources/opencv-features-matching.adb": {
+      "package": "OpenCV.Features.Matching",
+      "sha256": "e6ca4dd8e79a3d62fe38ff7a5beb5cd39f610846644cb347b301d5fbf388cd75"
+    },
+    "obj/docs/enhancer-sources/opencv-features-orb.adb": {
+      "package": "OpenCV.Features.ORB",
+      "sha256": "a96a718d1d6b057c572b014710e64ac208d4c7b57ecf0a012c1b683600d73e35"
+    },
+    "obj/docs/enhancer-sources/opencv-features.adb": {
+      "package": "OpenCV.Features",
+      "sha256": "99874c7484a4779308263e60251de12dbe9d93c89642b87b810fa0bc7fd2b97e"
+    }
+  },
+  "files": {
+    "api/0276ad652f884946c096f409451e99a54a424134b0183a333688d154e443c58b.html": "8528f405aa2c9fb936d426a026781ff1b720172f3715258edab904c7e68f448b",
+    "api/71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html": "bcb5d237fcbcbf0ba493e353015c87b809e5543fde43c606c8dd1969d9ed1cfd",
+    "api/8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html": "bc42228b09c8825211d86149725af11c1857be071cded08a49a79625f526b7ae",
+    "api/f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html": "b213b4ded5f7a4fb2c5effd458651838a0b074843ec762fc914f05924f0fd81c",
+    "api/gnatdoc.css": "e86c483e8a66f80bd653129c7ceeec99e63848ecfc308e98ea9de1693fd32e0e",
+    "api/index.html": "0d4a79efbedd84ceb9107baec943875d34557a2b07d546a3e460a70d1fd83986"
+  },
+  "mode": "public-specifications-and-bodies",
+  "schema_version": 2,
+  "sources": {
+    "obj/docs/enhancer-sources/opencv-features-correspondences.ads": {
+      "package": "OpenCV.Features.Correspondences",
+      "sha256": "5d033b894e254f46bb3913a63a69d7d4eaa3098cda16e9a31ff1fb2d51f20aac"
+    },
+    "obj/docs/enhancer-sources/opencv-features-matching.ads": {
+      "package": "OpenCV.Features.Matching",
+      "sha256": "5b75e3b3ea94a60cc8b0fa2905a41b628ab2c476f8e0893bf3831e4fa965aca9"
+    },
+    "obj/docs/enhancer-sources/opencv-features-orb.ads": {
+      "package": "OpenCV.Features.ORB",
+      "sha256": "bb3466d7eef4fa3023c2c8bb308bca346c90e5ebda1558ea5cecbff2cc03d8e9"
+    },
+    "obj/docs/enhancer-sources/opencv-features.ads": {
+      "package": "OpenCV.Features",
+      "sha256": "0093e62e69815a369478f74d9a39d92ec811bb6cac7df1adf1af940e1301dd01"
+    }
+  }
+}

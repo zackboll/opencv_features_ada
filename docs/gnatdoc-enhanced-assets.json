@@ -13,8 +13,8 @@
     "guides/platform-compatibility.html",
     "index.html"
   ],
-  "enhancer_revision": "0120bee2f2455e4c832d1d5ddae0a4cb03cb9477",
-  "enhancer_version": "0.1.5",
+  "enhancer_revision": "39198ef71aa15b1b237c26742cd2bcf98d1ba008",
+  "enhancer_version": "0.1.9",
   "guide_renderer": {
     "markdown-it-py": "3.0.0",
     "mdurl": "0.1.2"

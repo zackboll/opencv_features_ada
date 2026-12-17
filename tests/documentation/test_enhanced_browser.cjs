@@ -9,8 +9,11 @@ const fs = require('fs');
 const path = require('path');
 const playwrightPath = process.env.PLAYWRIGHT_MODULE || 'playwright';
 const { chromium } = require(playwrightPath);
+const assert = require('node:assert/strict');
 const base = process.env.DOC_URL;
 if (!base) throw new Error('DOC_URL is required');
+// Explicit opt-in for testing the disposable search profile, not the Pages site.
+const fullSearch = process.env.DOC_SEARCH_PROBE === '1';
 
 const PACKAGES = ['OpenCV.Features', 'OpenCV.Features.Correspondences',
                   'OpenCV.Features.Matching', 'OpenCV.Features.ORB'];
@@ -73,13 +76,15 @@ async function desktop(browser, scheme) {
           await frameHeading(page, 'OpenCV.Features.ORB') === 'OpenCV.Features.ORB' &&
           JSON.stringify(await packageParameter(page)) === JSON.stringify(['OpenCV.Features.ORB']), page.url());
 
-    await page.fill('#package-search', 'match');
-    const visible = await page.$$eval('#compilation-units + ul li', (items) =>
-      items.filter((li) => !li.hidden).map((li) => li.textContent));
-    check('search: filters the package list', JSON.stringify(visible) === JSON.stringify(['OpenCV.Features.Matching']), visible);
-    check('search: announces the result count', (await page.textContent('#package-results')) === '1 results');
-    await page.click('#package-clear');
-    check('search: Clear restores every entry', (await page.textContent('#package-results')) === '5 results');
+    if (!fullSearch) {
+      await page.fill('#package-search', 'match');
+      const visible = await page.$$eval('#compilation-units + ul li', (items) =>
+        items.filter((li) => !li.hidden).map((li) => li.textContent));
+      check('search: filters the package list', JSON.stringify(visible) === JSON.stringify(['OpenCV.Features.Matching']), visible);
+      check('search: announces the result count', (await page.textContent('#package-results')) === '1 results');
+      await page.click('#package-clear');
+      check('search: Clear restores every entry', (await page.textContent('#package-results')) === '5 results');
+    }
 
     await page.keyboard.press('Tab');
     let focus = null;
@@ -145,12 +150,16 @@ async function declarationNavigation(browser, anchors) {
   const query = (p) => [new URL(p.url()).searchParams.get('package'), new URL(p.url()).searchParams.get('declaration')];
   await page.goto(url(`index.html?package=OpenCV.Features.ORB&declaration=${detector}`));
   await page.waitForSelector('#package-navigation:not([hidden])');
-  check('navigation: filter label names what it filters',
-        (await page.textContent('label[for="package-search"]')) === 'Filter navigation links');
+  check('navigation: label identifies the active search mode',
+        (await page.textContent('label[for="package-search"]')) ===
+        (fullSearch ? 'Search documentation' : 'Filter navigation links'));
+  const detectorView = await frameDeclaration(page, detector);
+  const currentLocation = await page.$eval('a[aria-current="location"]', (a) => ({
+    text: a.textContent, hidden: Boolean(a.closest('[hidden]')), href: a.getAttribute('href'),
+  }));
   check('bookmark: ?declaration shows the Detector declaration in the frame',
-        shown(await frameDeclaration(page, detector)) &&
-        await page.$eval('a[aria-current="location"]', (a) => a.textContent) === 'OpenCV.Features.ORB.Detector',
-        page.url());
+        shown(detectorView) && currentLocation.text === 'OpenCV.Features.ORB.Detector' && !currentLocation.hidden,
+        { url: page.url(), detectorView, currentLocation });
   await page.click('#compilation-units + ul a:text-is("OpenCV.Features.Matching")');
   await frameHeading(page, 'OpenCV.Features.Matching');
   await page.goBack();
@@ -264,6 +273,93 @@ async function noJavaScript(browser, anchors) {
   await context.close();
 }
 
+async function documentationSearch(browser, scheme, mobile, anchors) {
+  const label = `${scheme} ${mobile ? 'mobile' : 'desktop'} documentation search`;
+  const context = await browser.newContext({ colorScheme: scheme,
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 },
+    isMobile: mobile, hasTouch: mobile });
+  const page = await context.newPage();
+  const problems = [];
+  page.setDefaultTimeout(10000);
+  page.on('pageerror', (e) => problems.push(String(e)));
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
+  page.on('requestfailed', (r) => {
+    // Chromium can cancel a superseded iframe document during history restore.
+    const cancelledFrame = r.resourceType() === 'document' && r.frame().name() === 'document-content' &&
+      r.failure().errorText === 'net::ERR_ABORTED';
+    if (!cancelledFrame) problems.push(`${r.url()}: ${r.failure().errorText}`);
+  });
+  page.on('response', (r) => { if (!r.ok() && r.status() !== 304) problems.push(r.url()); });
+  const apiRoot = url('./');
+  const siteRoot = url('../');
+  page.on('request', (r) => { if (!r.url().startsWith(siteRoot)) problems.push(r.url()); });
+  const packageName = 'OpenCV.Features.ORB';
+  const name = `${packageName}.Detect_And_Compute`;
+  const overloads = Object.entries(anchors.declarations).filter(([key]) => key.startsWith(`${name}|`));
+  assert.equal(overloads.length, 2);
+  await page.goto(url('index.html'));
+  await page.waitForFunction(() => document.querySelector('#package-results').textContent.startsWith('Search public API'));
+  const input = page.locator('#package-search');
+  const result = page.locator('#documentation-search-results a');
+  const bookmark = page.url();
+  await input.fill(name);
+  await page.waitForFunction(() => document.querySelector('#package-results').textContent === '2 results.');
+  check(`${label}: announces two distinct overload results`, await result.count() === 2 && page.url() === bookmark);
+  const screenshotDir = process.env.DOC_SCREENSHOTS;
+  if (screenshotDir) await page.screenshot({path: path.join(screenshotDir, `${scheme}-${mobile ? 'mobile' : 'desktop'}-search.png`)});
+  for (const [key, entry] of overloads) {
+    await page.goto(bookmark);
+    await page.waitForFunction(() => document.querySelector('#package-results').textContent.startsWith('Search public API'));
+    await frameHeading(page, 'OpenCV.Features');
+    await input.fill(name);
+    const masked = key.includes('Image, Mask');
+    const link = result.getByText(`${name} (overload ${masked ? 2 : 1}/2)`, { exact: true });
+    await link.click();
+    const view = await frameDeclaration(page, entry.anchor);
+    const opened = new URL(page.url());
+    check(`${label}: ${masked ? 'masked' : 'unmasked'} result lands on correct native declaration`,
+      opened.href.startsWith(apiRoot) && opened.searchParams.get('declaration') === entry.anchor &&
+      view && view.text === 'Detect_And_Compute' && view.top >= 0 && view.top < view.height);
+    await page.goBack();
+    await page.waitForURL(bookmark);
+    check(`${label}: Back restores the prior bookmark`, page.url() === bookmark &&
+      await frameHeading(page, 'OpenCV.Features') === 'OpenCV.Features');
+    await page.goForward();
+    check(`${label}: Forward restores the selected overload`, Boolean(await frameDeclaration(page, entry.anchor)));
+    await page.reload();
+    check(`${label}: reload restores the selected overload`, Boolean(await frameDeclaration(page, entry.anchor)));
+  }
+  await input.fill('OpenCV.Features.ORB.Finalize');
+  await page.waitForFunction(() => document.querySelector('#package-results').textContent === 'No matching documentation.');
+  check(`${label}: private Finalize is not indexed`, await result.count() === 0);
+  await page.click('#package-clear');
+  check(`${label}: Clear restores native navigation`, await result.count() === 0 &&
+    await page.locator('#compilation-units + ul a').first().isVisible() && await input.inputValue() === '');
+  await input.fill('ORB feature extraction');
+  const guide = result.getByText('ORB feature extraction', {exact: true});
+  await guide.click();
+  check(`${label}: guide result opens its top-level page`, page.url() === url('../guides/orb-extraction.html'));
+  check(`${label}: no missing assets, external requests or console errors`, problems.length === 0, problems);
+  await context.close();
+}
+
+async function corruptedSearch(browser) {
+  const context = await browser.newContext();
+  await context.route('**/gnatdoc-search-index.json', async (route) => {
+    const original = await route.fetch();
+    await route.fulfill({response: original, body: (await original.text()) + ' '});
+  });
+  const page = await context.newPage();
+  await page.goto(url('index.html'));
+  await page.waitForFunction(() => document.querySelector('#package-results').textContent.includes('search unavailable'));
+  await page.fill('#package-search', 'OpenCV.Features');
+  await page.click('#compilation-units + ul a:text-is("OpenCV.Features.ORB")');
+  check('search: tampered index fails closed without breaking package navigation',
+    await page.locator('#documentation-search-results a').count() === 0 &&
+    await frameHeading(page, 'OpenCV.Features.ORB') === 'OpenCV.Features.ORB');
+  await context.close();
+}
+
 const GUIDES = ['Getting started', 'ORB feature extraction', 'Binary matching',
                 'Candidate correspondences', 'Ownership and lifecycle',
                 'Platform compatibility', 'Limitations and roadmap'];
@@ -353,10 +449,15 @@ async function mobilePortal(browser, scheme) {
       await mobile(browser, scheme, anchors);
       await portal(browser, scheme, anchors);
       await mobilePortal(browser, scheme);
+      if (fullSearch) {
+        await documentationSearch(browser, scheme, false, anchors);
+        await documentationSearch(browser, scheme, true, anchors);
+      }
     }
     await bookmarks(browser);
     await declarationNavigation(browser, anchors);
     await noJavaScript(browser, anchors);
+    if (fullSearch) await corruptedSearch(browser);
   } finally {
     await browser.close();
   }

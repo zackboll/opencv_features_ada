@@ -1,0 +1,316 @@
+{
+  "counts": [
+    {
+      "kind": "guide",
+      "count": 7
+    },
+    {
+      "kind": "operation",
+      "count": 21
+    },
+    {
+      "kind": "package",
+      "count": 4
+    },
+    {
+      "kind": "symbol",
+      "count": 17
+    }
+  ],
+  "destinations": [
+    {
+      "href": "../guides/binary-matching.html",
+      "kind": "guide",
+      "label": "Binary matching",
+      "name": "Binary matching"
+    },
+    {
+      "href": "../guides/candidate-correspondences.html",
+      "kind": "guide",
+      "label": "Candidate correspondences",
+      "name": "Candidate correspondences"
+    },
+    {
+      "href": "../guides/getting-started.html",
+      "kind": "guide",
+      "label": "Getting started",
+      "name": "Getting started"
+    },
+    {
+      "href": "../guides/limitations-roadmap.html",
+      "kind": "guide",
+      "label": "Limitations and roadmap",
+      "name": "Limitations and roadmap"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html",
+      "kind": "package",
+      "label": "OpenCV.Features",
+      "name": "OpenCV.Features"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#38f4246b8c0869b73ae3f749a372b059fdb3138b56e621cc09ffa269f41cd26e",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Binary_Descriptor_Norm",
+      "name": "OpenCV.Features.Binary_Descriptor_Norm"
+    },
+    {
+      "href": "0276ad652f884946c096f409451e99a54a424134b0183a333688d154e443c58b.html",
+      "kind": "package",
+      "label": "OpenCV.Features.Correspondences",
+      "name": "OpenCV.Features.Correspondences"
+    },
+    {
+      "href": "0276ad652f884946c096f409451e99a54a424134b0183a333688d154e443c58b.html#03ccdc4f988bc32277f1066c066b9b162ffa08056c614c5850fb9096e6b0c2e9",
+      "kind": "operation",
+      "label": "OpenCV.Features.Correspondences.From_Matches",
+      "name": "OpenCV.Features.Correspondences.From_Matches"
+    },
+    {
+      "href": "0276ad652f884946c096f409451e99a54a424134b0183a333688d154e443c58b.html#93782fcd49354f1820192e1e677d565f28c56724d59ef757b6f897987b822bc2",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Correspondences.Point_Correspondence",
+      "name": "OpenCV.Features.Correspondences.Point_Correspondence"
+    },
+    {
+      "href": "0276ad652f884946c096f409451e99a54a424134b0183a333688d154e443c58b.html#5de82a187d2c126663d1077fe44237dcc70ad09e375541e2c5602d91342e28c5",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Correspondences.Point_Correspondence_Array",
+      "name": "OpenCV.Features.Correspondences.Point_Correspondence_Array"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#d6e2bf5390c27bab14a9ce314f8f3834d311ff5e4abd589e01f670eb2a0ffabf",
+      "kind": "operation",
+      "label": "OpenCV.Features.Count",
+      "name": "OpenCV.Features.Count"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#0a0d51397b8b8058bd3dafc5c2b29871abd49294e81b6f536bed493746bb73df",
+      "kind": "operation",
+      "label": "OpenCV.Features.Descriptor_Copy",
+      "name": "OpenCV.Features.Descriptor_Copy"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#72a8798c1b7a86c0fce4d60e76cec0487c60c8fa80e1b16db1d873d09908b306",
+      "kind": "operation",
+      "label": "OpenCV.Features.Descriptor_Row",
+      "name": "OpenCV.Features.Descriptor_Row"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#c1e8394f0eb7dc3e964296735d17770b8e79546010658e9b50dccf5c04a35acf",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Feature_Set",
+      "name": "OpenCV.Features.Feature_Set"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#d72b56b53993fcf0565b9cfd40e31ed3150a59548bff175629745500043a56e8",
+      "kind": "operation",
+      "label": "OpenCV.Features.Is_Empty",
+      "name": "OpenCV.Features.Is_Empty"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#cfdc5b6aecc026bcb0caf7768b83d99553b3c7f202573293f6b1b76936139a06",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Keypoint",
+      "name": "OpenCV.Features.Keypoint"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#56ef4787cce1aa9a2e089c09a6e9eada0ccedbd2e7349bdfe5646a8a21e8f52a",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Keypoint_Array",
+      "name": "OpenCV.Features.Keypoint_Array"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#0a6468df11810f0877086c7c03ef22c55d056db56622d50625a404675cc1bbaa",
+      "kind": "operation",
+      "label": "OpenCV.Features.Keypoints",
+      "name": "OpenCV.Features.Keypoints"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html",
+      "kind": "package",
+      "label": "OpenCV.Features.Matching",
+      "name": "OpenCV.Features.Matching"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#72d1532e7792592ba2e2de4f9a4127dfc532d6f78db1b4276332ca6718daeb4b",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Matching.Binary_Descriptor_Distance",
+      "name": "OpenCV.Features.Matching.Binary_Descriptor_Distance"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#4d1b33d4e4d90bd353d248ebcc33146a4efa13e030977de79cb07d6e118d3781",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Matching.Binary_Neighbor",
+      "name": "OpenCV.Features.Matching.Binary_Neighbor"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#8e0182c12a07d9a21b770d55c59ca5205bf054a470314f9e5e4865a634ed85c1",
+      "kind": "operation",
+      "label": "OpenCV.Features.Matching.Brute_Force_KNN_2",
+      "name": "OpenCV.Features.Matching.Brute_Force_KNN_2"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#8713ca64d6b3b79ce04f8462e6771c19044e6f6d92062e351f0b917a24503c0b",
+      "kind": "operation",
+      "label": "OpenCV.Features.Matching.Brute_Force_Match",
+      "name": "OpenCV.Features.Matching.Brute_Force_Match"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#c362b300693c5dc149a00db89cd5f61a61826a104d636a92284a8fbbe7c3d879",
+      "kind": "operation",
+      "label": "OpenCV.Features.Matching.Brute_Force_Radius_Match",
+      "name": "OpenCV.Features.Matching.Brute_Force_Radius_Match"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#346ae6a7608b8567879553b0e1635ea3c96087a41bbe491c0b9eff34b04bd1c4",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Matching.Descriptor_Match",
+      "name": "OpenCV.Features.Matching.Descriptor_Match"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#9b31f45c5c8ff423ab15be2fb2ab3c7920d0f03efbb1bfefd9eb08e89e94a909",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Matching.Descriptor_Match_Array",
+      "name": "OpenCV.Features.Matching.Descriptor_Match_Array"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#982e840270c5c1fa2ae2cd2210a52506a750e68ff578de1511cf38b73bb9c37d",
+      "kind": "operation",
+      "label": "OpenCV.Features.Matching.Filter_By_Ratio",
+      "name": "OpenCV.Features.Matching.Filter_By_Ratio"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#6f12d379580218bf63e9df362a9b484a3c0cf2ecd04f0c73b7f44b3246ed48b6",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Matching.Matching_Mode",
+      "name": "OpenCV.Features.Matching.Matching_Mode"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#3158e9d41767d3ba101f56becbf134e5f73353865ad3dc1334695082d892f618",
+      "kind": "operation",
+      "label": "OpenCV.Features.Matching.Passes_Ratio_Test",
+      "name": "OpenCV.Features.Matching.Passes_Ratio_Test"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#154f2fd90623c791f16444fb54be334ca0be36f8aba07e22d3813db1cb52c0db",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Matching.Two_Nearest_Match",
+      "name": "OpenCV.Features.Matching.Two_Nearest_Match"
+    },
+    {
+      "href": "f8c4f9ff8d48083e265efee6caac04d35ec5fd66029c3db2332e801220bed0dd.html#028960085fab3cf74d53b9b6a3836c219cd4171ab2e91a4397c4120089870767",
+      "kind": "symbol",
+      "label": "OpenCV.Features.Matching.Two_Nearest_Match_Array",
+      "name": "OpenCV.Features.Matching.Two_Nearest_Match_Array"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#4728c65875619be0562056858417348ac98ee1e4636e59095c50b680c6b8b506",
+      "kind": "operation",
+      "label": "OpenCV.Features.Native_Backend",
+      "name": "OpenCV.Features.Native_Backend"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#0e21b0e249b4da4b21912bc3f9294273d34ee57659b9b6179a7eb0128d7a7ac9",
+      "kind": "operation",
+      "label": "OpenCV.Features.Native_Version",
+      "name": "OpenCV.Features.Native_Version"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html",
+      "kind": "package",
+      "label": "OpenCV.Features.ORB",
+      "name": "OpenCV.Features.ORB"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html#c38ce55b4e519023044d5c6edb93c901d95b92afd4f829eef4bdfa0b3f9dbe73",
+      "kind": "operation",
+      "label": "OpenCV.Features.ORB.Close",
+      "name": "OpenCV.Features.ORB.Close"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html#02e4cf0e0223787c71c6beae9c39fd9e8afd992e4f58f1010d4d56d496705ba3",
+      "kind": "symbol",
+      "label": "OpenCV.Features.ORB.Configuration",
+      "name": "OpenCV.Features.ORB.Configuration"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html#f62e99d5b086dd32101acce55b148aa8af610cfa4770b76dec943ebaa97bfa2f",
+      "kind": "operation",
+      "label": "OpenCV.Features.ORB.Create",
+      "name": "OpenCV.Features.ORB.Create"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html#22f828a1a3f4d9ecc057ea73e2b4e84f87c4ebf78c8c5493f586c59450da342d",
+      "kind": "operation",
+      "label": "OpenCV.Features.ORB.Detect_And_Compute (overload 1/2)",
+      "name": "OpenCV.Features.ORB.Detect_And_Compute"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html#07eb80b590b7f97f4c088474add72fc7d2b3f9a09f745f293468ca8cf358c2df",
+      "kind": "operation",
+      "label": "OpenCV.Features.ORB.Detect_And_Compute (overload 2/2)",
+      "name": "OpenCV.Features.ORB.Detect_And_Compute"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html#f4314b0abccfb7f63bc3e099aa214a2b08985cac7490e6c97d49f0cf580a8cbe",
+      "kind": "symbol",
+      "label": "OpenCV.Features.ORB.Detector",
+      "name": "OpenCV.Features.ORB.Detector"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html#0d7240e2d312bb3475db055cfb6e32b7b3efa78819a0987cb399ed84724698a0",
+      "kind": "operation",
+      "label": "OpenCV.Features.ORB.Is_Ready",
+      "name": "OpenCV.Features.ORB.Is_Ready"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html#213f1936fac8b97692614d3ed13f14d06a2d2739527eb404ac5e8b84f1fe5497",
+      "kind": "operation",
+      "label": "OpenCV.Features.ORB.Parameters",
+      "name": "OpenCV.Features.ORB.Parameters"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html#71f2a9ce16f2713f9880a2d9d3266f80558aa45ad63e2bb57e573ae4470ed3b8",
+      "kind": "symbol",
+      "label": "OpenCV.Features.ORB.Score_Kind",
+      "name": "OpenCV.Features.ORB.Score_Kind"
+    },
+    {
+      "href": "71007168ac326a7bdd4e866a08abe473df533f97af629fa8d55c6ab3677485c7.html#231f8948b27bb72b516f1328bea1d1b6b05906b4fbb2e538d62ab711329c7c4e",
+      "kind": "symbol",
+      "label": "OpenCV.Features.ORB.Tuple_Size",
+      "name": "OpenCV.Features.ORB.Tuple_Size"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#07ba432d694eb59b2c0ffe8110b6ac6472af30068588b99aa3dd14aacb7484ad",
+      "kind": "operation",
+      "label": "OpenCV.Features.Point",
+      "name": "OpenCV.Features.Point"
+    },
+    {
+      "href": "8aee7d25112f028c5446a96519872c18ad78baa4beac4c4e2a13798d7521472c.html#905a581599965ef10629ed0d114ef459aa71f93c8c46bce60acb89145532fd78",
+      "kind": "operation",
+      "label": "OpenCV.Features.Required_Norm",
+      "name": "OpenCV.Features.Required_Norm"
+    },
+    {
+      "href": "../guides/orb-extraction.html",
+      "kind": "guide",
+      "label": "ORB feature extraction",
+      "name": "ORB feature extraction"
+    },
+    {
+      "href": "../guides/ownership-lifecycle.html",
+      "kind": "guide",
+      "label": "Ownership and lifecycle",
+      "name": "Ownership and lifecycle"
+    },
+    {
+      "href": "../guides/platform-compatibility.html",
+      "kind": "guide",
+      "label": "Platform compatibility",
+      "name": "Platform compatibility"
+    }
+  ]
+}

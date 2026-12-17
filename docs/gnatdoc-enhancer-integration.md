@@ -1,6 +1,29 @@
-# Shared GNATdoc enhancer integration (DOC-004 through DOC-012)
+# Shared GNATdoc enhancer integration (DOC-004 through DOC-013)
 
-## Active dependency: official v0.1.5 (DOC-012)
+## Active dependency: official v0.1.9 (DOC-013)
+
+The published profile uses the official GitHub Releases wheel for v0.1.9. The
+annotated tag, source tree, asset hashes and complete wheel inventory are pinned
+in `gnatdoc-enhancer-release.json`. Install it in a fresh documentation-only
+environment as below. The Markdown renderer wheels remain hash-pinned. GNATdoc
+26.0.0 and the Features-owned strict native checks still run first.
+
+```sh
+sh scripts/generate_docs.sh
+python3 scripts/install_gnatdoc_enhancer.py --venv /tmp/features-docs-019 --with-guides
+python3 scripts/enhance_docs.py --venv /tmp/features-docs-019
+python3 scripts/check_pages_site.py
+```
+
+On the unchanged profile, v0.1.5 and v0.1.9 produce identical bytes except for
+`enhancer_version` in `api/presentation.json`. The Pages navigation script is
+unchanged and retains its exact-byte allowlist. The existing package filter,
+bookmarks, local type links, portal and guides remain enabled. Full search and
+specification/body browsing were tested separately and are **BLOCKED_UPSTREAM**.
+Compiler-verified guide links and external Core links remain disabled. See the
+[DOC-013 qualification and reproductions](evidence/features-doc-013/README.md).
+
+## DOC-012: pending v0.1.5 migration (superseded)
 
 Features now installs the published **v0.1.5** release wheel. GNATdoc 26.0.0
 still generates the native site from `docs_api.gpr`, and the Features-owned

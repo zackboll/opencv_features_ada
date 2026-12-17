@@ -26,7 +26,7 @@ class ReleaseTests(unittest.TestCase):
 
     @staticmethod
     def provenance():
-        """A minimal record in the v0.1.5 release-provenance schema."""
+        """A minimal record in the approved release-provenance schema."""
         approved = support.approval()
         wheel = approved["wheel"]
         return {
@@ -173,9 +173,9 @@ class InstalledReleaseTests(unittest.TestCase):
 
     def test_official_installation_is_accepted(self):
         tool, record = support.verified_tool(self.environment)
-        self.assertEqual(support.run(str(tool), "--version").stdout.strip(), "0.1.5")
-        self.assertEqual(record["version"], "0.1.5")
-        self.assertEqual(record["revision"], "0120bee2f2455e4c832d1d5ddae0a4cb03cb9477")
+        self.assertEqual(support.run(str(tool), "--version").stdout.strip(), "0.1.9")
+        self.assertEqual(record["version"], "0.1.9")
+        self.assertEqual(record["revision"], "39198ef71aa15b1b237c26742cd2bcf98d1ba008")
         self.assertEqual(record["wheel_sha256"], support.approval()["wheel"]["sha256"])
 
     def test_installed_mutations_and_rewritten_same_run_hashes_are_rejected(self):
@@ -221,10 +221,10 @@ class InstalledReleaseTests(unittest.TestCase):
     def test_other_version_module_and_metadata_are_rejected(self):
         package = support.installed_package(self.environment)
         for path, old, new in (
-                (package / "__init__.py", b'"0.1.5"', b'"0.1.0"'),
-                (package / "__init__.py", b'"0.1.5"', b'"0.1.6.dev0"'),
+                (package / "__init__.py", b'"0.1.9"', b'"0.1.0"'),
+                (package / "__init__.py", b'"0.1.9"', b'"0.1.10.dev0"'),
                 (package.parent / support.dist_info() / "METADATA",
-                 b"Version: 0.1.5\n", b"Version: 0.1.0\n")):
+                 b"Version: 0.1.9\n", b"Version: 0.1.0\n")):
             original = path.read_bytes()
             try:
                 self.assertIn(old, original)
@@ -244,6 +244,17 @@ class OutputComparisonTests(unittest.TestCase):
             root = Path(directory)
             old, new = root / "old", root / "new"
             shutil.copytree(Path(os.environ["FEATURES_ENHANCED_SITE"]), new)
+            compatible = root / "compatible"
+            shutil.copytree(new, compatible)
+            release = new / "api/presentation.json"
+            release.write_text(release.read_text().replace('"enhancer_version": "0.1.9"',
+                                                           '"enhancer_version": "0.1.5"'))
+            self.assertEqual(comparison.compare_compatibility(new, compatible)["changed"],
+                             ["api/presentation.json"])
+            compat_manifest = compatible / "api/presentation.json"
+            compat_manifest.write_text(compat_manifest.read_text() + "\n")
+            with self.assertRaises(support.SupportError):
+                comparison.compare_compatibility(new, compatible)
             shutil.copytree(new, old)
             # Reconstruct the v0.1.0 bytes from the reviewed fixture-free inputs.
             index = old / "api/index.html"

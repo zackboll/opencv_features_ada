@@ -58,8 +58,9 @@ def compare(old: Path, new: Path) -> dict:
         html = list(site.rglob("*.html"))
         refs = sum(len(support.collect(path).references) for path in html)
         checked = pages.check(site.resolve(), pages.expected_files(), pages.routes())
-        # The old site's navigation script is no longer the authorized Pages blob.
-        errors = [e for e in checked["errors"] if label == "release" or not e.startswith(NAVIGATION)]
+        # The old router was already proved against its separately pinned digest.
+        errors = [e for e in checked["errors"] if label == "release" or e !=
+                  f"{NAVIGATION}: JavaScript differs from the reviewed immutable Git blob"]
         if len(html) != 13 or refs != REFERENCES or errors:
             raise support.SupportError(f"{label}: page/reference census or link errors: {errors}")
         report["census"][label] = {"html_pages": len(html), "files": len(before),
@@ -67,12 +68,34 @@ def compare(old: Path, new: Path) -> dict:
     return report
 
 
+def compare_compatibility(old: Path, new: Path) -> dict:
+    """v0.1.5 to v0.1.9 with search and the other opt-ins disabled."""
+    before, after = support.tree_hashes(old), support.tree_hashes(new)
+    manifest = "api/presentation.json"
+    if before.keys() != after.keys() or set(before) != pages.expected_files() or any(
+            before[name] != after[name] for name in before if name != manifest):
+        raise support.SupportError("compatibility output differs outside presentation.json")
+    legacy = (old / manifest).read_bytes()
+    version = b'"enhancer_version": "0.1.5"'
+    if legacy.count(version) != 1 or legacy.replace(version, b'"enhancer_version": "0.1.9"') != (
+            new / manifest).read_bytes():
+        raise support.SupportError("compatibility manifest differs beyond the version")
+    return {"changed": [manifest], "old_sha256": before, "new_sha256": after}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("old", type=Path)
     parser.add_argument("new", type=Path)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--compatibility", action="store_true",
+                        help="compare v0.1.5 with v0.1.9 before enabling opt-ins")
     args = parser.parse_args()
+    if args.compatibility:
+        report = compare_compatibility(args.old, args.new)
+        args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        print("PASS: 17 byte-identical files; only the enhancer version changed")
+        return
     report = compare(args.old, args.new)
     args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(f"PASS: {len(report['files']) - len(CHANGED)} byte-identical files; reviewed "

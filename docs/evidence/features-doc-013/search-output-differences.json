@@ -1,0 +1,21 @@
+{
+  "added": [
+    "api/gnatdoc-search-index.json",
+    "api/gnatdoc-search.css"
+  ],
+  "removed": [],
+  "changed": {
+    "api/gnatdoc-navigation.js": {
+      "compatibility": "e32e0a9fcbccffbe94268ff933905e5616a52d4d89969c52e7d539acdb102522",
+      "probe": "67430721c0d1c00ec6ca4413cd3de82a0c016404d4daaedb8df04a02eb1e18c6"
+    },
+    "api/index.html": {
+      "compatibility": "dfa446643b826643f83222098f1352b5ef3e1f3286f9bf1960c85de7265f1071",
+      "probe": "818c5de3ea928c6e550e16716dd057a0b8fe0f6449a75ce6003cbf678f0e5cd6"
+    },
+    "api/presentation.json": {
+      "compatibility": "8a119540754052c7907b0eec4a8a070e4e0cf63873354c0ce5dfd1671b7fd771",
+      "probe": "c796f5cb4611f71fd07b51923d95e7efeefa5182934dbab9f33bfd7044b8321c"
+    }
+  }
+}

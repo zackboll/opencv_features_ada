@@ -1,4 +1,17 @@
-# GitHub Pages publication (DOC-009 / DOC-010 / DOC-011 / DOC-012)
+# GitHub Pages publication (DOC-009 through DOC-013)
+
+## DOC-013 candidate dependency
+
+The DOC-013 candidate pins the official **ada-gnatdoc-enhancer v0.1.9** wheel.
+It preserves the 18-file Pages inventory, 13 titled routes and 248 relative
+references. Neither search assets nor source-view pages are in the artifact.
+The v0.1.9 default-profile navigation script is identical to v0.1.5; the Pages
+checker still authorizes those exact bytes and rejects external links. See
+[DOC-013 qualification](evidence/features-doc-013/README.md) for the separately
+tested opt-ins and why they are not published.
+
+PR builds may upload and verify a Pages artifact for review; only a qualifying
+push to `main` can deploy it. A local archive comparison is not hosted evidence.
 
 ## DOC-012 active enhancer dependency
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the independently approved official enhancer release wheel (v0.1.5).
+"""Install the independently approved official enhancer release wheel.
 
 HTTPS downloads, annotated tag/source identity, archive digests, SHA256SUMS,
 release provenance, the wheel RECORD and every wheel member are checked before
